@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Welcome</h2>
+    <p>This demo simulates product provenance & verification:</p>
+    <ul>
+        <li>Register a product batch (supplier) — generates a QR code</li>
+        <li>Scan QR or open verify URL to confirm authenticity</li>
+    </ul>
+    <p><a href="{{ url_for('register') }}"><button>Register a Batch</button></a></p>
+</div>
+{% endblock %}

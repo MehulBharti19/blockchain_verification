@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Trust Shield — Provenance Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f6f8fb;
+            color: #222;
+        }
+
+        header {
+            background: #0a6fbf;
+            color: white;
+            padding: 12px 20px;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+            margin-bottom: 16px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-top: 6px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 8px;
+        }
+
+        button {
+            background: #0a6fbf;
+            color: white;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #0a6fbf;
+            text-decoration: none;
+        }
+
+        .small {
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container"><strong>Trust Shield</strong> — Provenance & QR Verification Prototype</div>
+    </header>
+    <div class="container">
+        {% block content %}{% endblock %}
+        <div class="card small">
+            <p><strong>Quick Links:</strong> <a href="{{ url_for('index') }}">Home</a> | <a
+                    href="{{ url_for('register') }}">Register Batch</a> | <a
+                    href="{{ url_for('verify_by_token') }}">Verify by Token</a> | <a
+                    href="{{ url_for('admin_list') }}">Admin: List Batches</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

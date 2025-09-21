@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register Batch</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <h2>Register a Product Batch</h2>
+    <button id="registerBtn">Register with MetaMask</button>
+
+    <script>
+        document.getElementById("registerBtn").onclick = async () => {
+            if (typeof window.ethereum === "undefined") {
+                alert("MetaMask not detected!");
+                return;
+            }
+
+            const accounts = await ethereum.request({ method: 'eth_requestAccounts' });
+            const account = accounts[0];
+
+            // Ask user to sign a message
+            const message = "Registering product batch on TrustShield";
+            const signature = await ethereum.request({
+                method: "personal_sign",
+                params: [message, account]
+            });
+
+            // Send to backend
+            axios.post("/register", {
+                product_id: "P123",
+                batch_id: "B001",
+                metadata: { origin: "India", date: "2025-09-21" },
+                wallet: account,
+                signature: signature
+            }).then(res => {
+                alert("Registered! QR generated at " + res.data.qr_url);
+                window.location.href = res.data.qr_url;
+            });
+        };
+    </script>
+</body>
+
+</html>

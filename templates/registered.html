@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Batch Registered</h2>
+    <p><strong>Verification URL:</strong> <a href="{{ result.verify_url }}">{{ result.verify_url }}</a></p>
+    <p><strong>Token:</strong> {{ result.token }}</p>
+    <p><strong>Record Hash:</strong> <code>{{ result.record_hash }}</code></p>
+    <h4>QR Code</h4>
+    <p><img src="{{ url_for('qrcode_image', token=result.token) }}" alt="QR code"
+            style="max-width:220px; border:1px solid #eee; padding:6px; background:#fff"></p>
+    <p>Share this QR (or URL) with customers; scanning will verify provenance.</p>
+</div>
+{% endblock %}

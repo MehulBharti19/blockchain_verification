@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    {% if not found %}
+    <h2>Verification</h2>
+    <p style="color:#d9534f">Batch/token <strong>{{ token }}</strong> not found.</p>
+    {% else %}
+    <h2>Verification Result</h2>
+    <p><strong>Product ID:</strong> {{ batch.product_id }}</p>
+    <p><strong>Batch ID:</strong> {{ batch.batch_id }}</p>
+    <p><strong>Supplier:</strong> {{ batch.supplier }}</p>
+    <p><strong>Origin:</strong> {{ batch.origin }}</p>
+    <p><strong>Manufacture Date:</strong> {{ batch.mfg_date }}</p>
+    <p><strong>Registered At:</strong> {{ batch.created_at }}</p>
+
+    <h3>Status:</h3>
+    {% if verified %}
+    <p style="color:#2ecc71; font-weight:700">✅ VERIFIED — record hash matches (no tampering detected)</p>
+    {% else %}
+    <p style="color:#e74c3c; font-weight:700">❌ NOT VERIFIED — record hash mismatch (possible tampering)</p>
+    <p class="small">Stored hash: <code>{{ batch.record_hash }}</code></p>
+    <p class="small">Recomputed hash: <code>{{ recomputed_hash }}</code></p>
+    {% endif %}
+
+    <h4>QR Code</h4>
+    <p><img src="{{ url_for('qrcode_image', token=batch.token) }}" alt="QR code" style="max-width:220px;"></p>
+    {% endif %}
+</div>
+{% endblock %}

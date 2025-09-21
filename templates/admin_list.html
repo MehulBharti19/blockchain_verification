@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Registered Batches (Admin)</h2>
+    {% if batches %}
+    <table border="0" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f2f4f7">
+                <th>ID</th>
+                <th>Product</th>
+                <th>Batch</th>
+                <th>Supplier</th>
+                <th>Origin</th>
+                <th>Created</th>
+                <th>Verify</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in batches %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.product_id }}</td>
+                <td>{{ b.batch_id }}</td>
+                <td>{{ b.supplier }}</td>
+                <td>{{ b.origin }}</td>
+                <td>{{ b.created_at }}</td>
+                <td><a href="{{ url_for('verify', token=b.token) }}">Verify</a> | <a
+                        href="{{ url_for('qrcode_image', token=b.token) }}">QR</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No batches registered yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

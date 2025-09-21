@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Verify by Token</h2>
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+    <form method="post">
+        <label>Enter Token (or paste token from QR URL)</label>
+        <input name="token" placeholder="paste token here">
+        <p style="margin-top:12px"><button type="submit">Verify</button></p>
+    </form>
+    <p class="small">Or scan a QR code that points to <code>/verify/&lt;token&gt;</code>.</p>
+</div>
+{% endblock %}
